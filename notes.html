@@ -10,6 +10,23 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
+  <style>
+    .notes-list { max-width: var(--project-width); margin: 18px auto 0; }
+    .notes-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+    .notes-filters button { font: inherit; font-size: 14px; color: var(--text); border: 1px solid var(--border); background: transparent; border-radius: 999px; padding: 5px 13px; cursor: pointer; }
+    .notes-filters button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); font-weight: 600; }
+    .note-entry { border-top: 1px solid var(--border); padding: 15px 0; }
+    .note-entry summary { cursor: pointer; list-style: none; }
+    .note-entry summary::-webkit-details-marker { display: none; }
+    .note-meta { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 13px; margin-bottom: 7px; }
+    .note-category { padding: 2px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--text); }
+    .note-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 18px; font-weight: 600; }
+    .note-title::after { content: "+"; color: var(--muted); font-weight: 400; }
+    .note-entry[open] .note-title::after { content: "−"; }
+    .note-body { font-size: 16px; line-height: 1.75; padding: 6px 0 0; }
+    .note-body p { margin: 12px 0; }
+    .notes-list [hidden] { display: none !important; }
+  </style>
 </head>
 
 <body>
@@ -33,7 +50,26 @@
         <p style="margin: 0; font-size: clamp(15px, 1.6vw, 16px);">
           A small space for what I learn through research, questions I find interesting, and moments that shape how I think and grow as a researcher.
         </p>
-        <p class="muted small" style="margin: 10px 0 0;">More to come as I learn and explore.</p>
+      </div>
+      <div class="notes-list">
+        <div class="notes-filters" role="group" aria-label="Filter notes">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="research" aria-pressed="false">Research Notes</button>
+          <button type="button" data-filter="reflections" aria-pressed="false">Reflections</button>
+        </div>
+        <details class="note-entry" data-category="reflections">
+          <summary>
+            <span class="note-meta"><span class="note-category">Reflections</span><time datetime="2026-12">December 2026</time></span>
+            <span class="note-title">An Imperfect Beginning</span>
+          </summary>
+          <div class="note-body">
+            <p>When I first started looking for research opportunities, I often hesitated. Everything felt unfamiliar, and I sometimes wondered if I was good enough. The fear of rejection made it difficult to even begin.</p>
+            <p>At that time, my mentor gave me three simple words: <strong>Just do it.</strong> (Yes, I know it sounds like a familiar sportswear slogan!)</p>
+            <p>These words helped me realize that I didn't have to feel completely ready or confident before taking the first step. A beginning doesn't have to be perfect. There will be opportunities to learn, grow, and improve along the way.</p>
+            <p>So the next time we find ourselves wanting to try something but feeling too afraid to start, let's put our worries aside for a moment, remember these three words — <strong>just do it</strong> — and give it a try!</p>
+          </div>
+        </details>
+        <p id="notes-empty" class="muted small" hidden>More to come as I learn and explore.</p>
       </div>
     </section>
 
@@ -44,6 +80,17 @@
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
+    const filters = document.querySelectorAll(".notes-filters button");
+    const entries = document.querySelectorAll(".note-entry");
+    filters.forEach(button => button.addEventListener("click", () => {
+      filters.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+      let visible = 0;
+      entries.forEach(entry => {
+        entry.hidden = button.dataset.filter !== "all" && entry.dataset.category !== button.dataset.filter;
+        if (!entry.hidden) visible++;
+      });
+      document.getElementById("notes-empty").hidden = visible > 0;
+    }));
   </script>
 </body>
 </html>
