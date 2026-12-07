@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Notes | Xinyu Wang</title>
+  <meta name="description" content="Notes by Xinyu Wang" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html">Home</a>
+      <nav class="nav">
+        <a href="index.html#publications">Publications</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="notes.html" aria-current="page">Notes</a>
+        <a href="index.html#personal">Misc.</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- NOTES -->
+    <section id="notes" class="section" style="padding-top: 26px;">
+      <h2>Notes</h2>
+      <div class="card">
+        <p style="margin: 0; font-size: clamp(15px, 1.6vw, 16px);">
+          A small space for things I learn, questions I find interesting, and reflections on growing as a researcher.
+        </p>
+        <p class="muted small" style="margin: 10px 0 0;">More to come as I learn and explore.</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>© <span id="year"></span> Xinyu Wang</span>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
