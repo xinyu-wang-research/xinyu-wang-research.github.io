@@ -25,6 +25,9 @@
     .note-entry[open] .note-title::after { content: "−"; }
     .note-body { font-size: 16px; line-height: 1.75; padding: 6px 0 0; }
     .note-body p { margin: 12px 0; }
+    .note-photo { margin: 18px auto; max-width: 320px; text-align: center; }
+    .note-photo img { display: block; width: 100%; height: auto; border-radius: 12px; }
+    .note-photo figcaption { margin-top: 6px; font-size: 13px; color: var(--muted); }
     .notes-list [hidden] { display: none !important; }
   </style>
 </head>
@@ -55,8 +58,26 @@
         <div class="notes-filters" role="group" aria-label="Filter notes">
           <button type="button" data-filter="all" aria-pressed="true">All</button>
           <button type="button" data-filter="research" aria-pressed="false">Research Notes</button>
+          <button type="button" data-filter="questions" aria-pressed="false">Interesting Questions</button>
           <button type="button" data-filter="reflections" aria-pressed="false">Reflections</button>
         </div>
+        <details class="note-entry" data-category="questions">
+          <summary>
+            <span class="note-meta"><span class="note-category">Interesting Questions</span><time datetime="2026-12">December 2026</time></span>
+            <span class="note-title">From a Photo to Research</span>
+          </summary>
+          <div class="note-body">
+            <p>In May 2026, I took a photo at Coney Island in New York. Inspired by one of my favorite films, <em>In the Mood for Love</em>, I asked ChatGPT to edit the photo in the style of Wong Kar-wai.</p>
+            <figure class="note-photo">
+              <img src="assets/IMG_6547.webp" alt="Coloring botanical illustrations by the beach at Coney Island" width="1536" height="2048" loading="lazy">
+              <figcaption>Coney Island, New York · May 2026</figcaption>
+            </figure>
+            <p>However, the results were not quite what I wanted. The model sometimes added or removed elements that I had never asked it to change.</p>
+            <p>What made this experience more interesting was that I realized I didn't know exactly how I wanted the photo to look, either. I was hoping that AI could not only edit my photo but also help me figure out what I actually wanted.</p>
+            <p>This led me to wonder: <strong>Can AI help users discover and refine their visual intentions, rather than simply execute their instructions?</strong></p>
+            <p>This question became a starting point for my research with Jiayuan Mao on interactive photo editing.</p>
+          </div>
+        </details>
         <details class="note-entry" data-category="reflections">
           <summary>
             <span class="note-meta"><span class="note-category">Reflections</span><time datetime="2026-12">December 2026</time></span>
